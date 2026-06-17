@@ -7,7 +7,7 @@
     "start": "node src/app.js",
     "dev": "nodemon src/app.js"
   },
-  "author": "Twoje Imię",
+  "author": "Maks Wójcikiewicz",
   "license": "MIT",
   "dependencies": {
     "bcrypt": "^5.1.0",
