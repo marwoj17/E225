@@ -1,0 +1,18 @@
+# MongoDB dla aplikacji MŚ w Piłce Nożnej
+# Baza danych: worldCupDB (tworzy się automatycznie przy pierwszym zapisie)
+
+# Uruchomienie MongoDB w Dockerze:
+docker run -d --name worldcup-mongo -p 27017:27017 mongo:7
+
+# Sprawdzenie, czy kontener działa:
+docker ps
+
+# Zatrzymanie:
+docker stop worldcup-mongo
+
+# Ponowne uruchomienie istniejącego kontenera:
+docker start worldcup-mongo
+
+# Usunięcie kontenera (dane w kontenerze zostaną utracone):
+docker stop worldcup-mongo
+docker rm worldcup-mongo

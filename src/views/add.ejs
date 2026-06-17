@@ -1,0 +1,31 @@
+<%- include("partials/header", { title: "Dodaj reprezentację" }) %>
+
+<section class="card">
+    <h1>Dodaj reprezentację</h1>
+
+    <form method="POST" action="/reprezentacje/add" class="rep-form">
+        <div class="form-group">
+            <label for="country">Kraj</label>
+            <input id="country" name="country" placeholder="np. Polska" required>
+        </div>
+        <div class="form-group">
+            <label for="coach">Trener</label>
+            <input id="coach" name="coach" placeholder="np. Fernando Santos">
+        </div>
+        <div class="form-group">
+            <label for="group">Grupa</label>
+            <input id="group" name="group" placeholder="np. A" maxlength="1">
+        </div>
+        <div class="form-group">
+            <label for="titles">Tytuły mistrzowskie</label>
+            <input id="titles" name="titles" type="number" min="0" placeholder="np. 2">
+        </div>
+        <div class="form-group">
+            <label for="password">Hasło</label>
+            <input id="password" type="password" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Dodaj</button>
+    </form>
+</section>
+
+<%- include("partials/footer") %>

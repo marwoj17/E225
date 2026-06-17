@@ -1,0 +1,32 @@
+<%- include("partials/header", { title: "Szczegóły reprezentacji" }) %>
+
+<section class="card">
+    <h1><%= representation.country %></h1>
+    <p class="rep-subtitle">Reprezentacja na Mistrzostwach Świata w piłce nożnej</p>
+
+    <div class="details-grid">
+        <div class="detail-row">
+            <span class="detail-label">Kraj</span>
+            <span><%= representation.country %></span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Trener</span>
+            <span><%= representation.coach || "—" %></span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Grupa</span>
+            <span><%= representation.group || "—" %></span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Tytuły mistrzowskie</span>
+            <span>🏆 <%= representation.titles ?? 0 %></span>
+        </div>
+    </div>
+
+    <div class="rep-actions card-actions">
+        <a href="/reprezentacje/edit/<%= representation._id %>" class="btn btn-primary">Edytuj</a>
+        <a href="/reprezentacje" class="btn btn-secondary">Powrót do listy</a>
+    </div>
+</section>
+
+<%- include("partials/footer") %>

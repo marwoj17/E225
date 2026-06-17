@@ -1,0 +1,43 @@
+<%- include("partials/header", { title: "Lista reprezentacji" }) %>
+
+<section class="card">
+    <h1>Reprezentacje — MŚ w piłce nożnej</h1>
+
+    <form method="GET" class="filter-form">
+        <div class="form-group">
+            <label for="group">Grupa</label>
+            <input id="group" name="group" placeholder="np. A" value="<%= group %>">
+        </div>
+        <div class="form-group">
+            <label for="sort">Sortuj</label>
+            <select id="sort" name="sort">
+                <option value="country" <%= sort === 'country' ? 'selected' : '' %>>Kraj</option>
+                <option value="group" <%= sort === 'group' ? 'selected' : '' %>>Grupa</option>
+                <option value="titles" <%= sort === 'titles' ? 'selected' : '' %>>Tytuły mistrzowskie</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Filtruj</button>
+    </form>
+
+    <% if (representations.length === 0) { %>
+        <p class="empty-state">Brak reprezentacji do wyświetlenia.</p>
+    <% } else { %>
+        <ul class="rep-list">
+        <% representations.forEach(r => { %>
+            <li class="rep-item">
+                <div class="rep-info">
+                    <span class="rep-country"><%= r.country %></span>
+                    <span class="rep-meta">Trener: <%= r.coach || "—" %> · Grupa <%= r.group || "—" %> · 🏆 <%= r.titles ?? 0 %></span>
+                </div>
+                <div class="rep-actions">
+                    <a href="/reprezentacje/<%= r._id %>" class="btn btn-secondary btn-small">Szczegóły</a>
+                    <a href="/reprezentacje/edit/<%= r._id %>" class="btn btn-primary btn-small">Edytuj</a>
+                    <a href="/reprezentacje/delete/<%= r._id %>" class="btn btn-danger btn-small">Usuń</a>
+                </div>
+            </li>
+        <% }) %>
+        </ul>
+    <% } %>
+</section>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,27 @@
+<%- include("partials/header", { title: "Edytuj reprezentację" }) %>
+
+<section class="card">
+    <h1>Edytuj reprezentację</h1>
+
+    <form method="POST" action="/reprezentacje/edit/<%= representation._id %>" class="rep-form">
+        <div class="form-group">
+            <label for="country">Kraj</label>
+            <input id="country" name="country" value="<%= representation.country %>" required>
+        </div>
+        <div class="form-group">
+            <label for="coach">Trener</label>
+            <input id="coach" name="coach" value="<%= representation.coach %>">
+        </div>
+        <div class="form-group">
+            <label for="group">Grupa</label>
+            <input id="group" name="group" value="<%= representation.group %>" placeholder="np. A" maxlength="1">
+        </div>
+        <div class="form-group">
+            <label for="titles">Tytuły mistrzowskie</label>
+            <input id="titles" name="titles" type="number" min="0" value="<%= representation.titles %>">
+        </div>
+        <button type="submit" class="btn btn-primary">Zapisz</button>
+    </form>
+</section>
+
+<%- include("partials/footer") %>
